@@ -1,0 +1,65 @@
+# 0. Local requirements
+*  Install terraform: `brew install terraform`
+*  Install the GCP CLI: 
+*  Install Kubernetes CLI:
+
+# 1. Create a GCP project
+
+# 2. Create a GCP service account for Terraform
+As Terraform will be provisioning infrastructure in the cloud for us, we need a service account with appropriate permissions that it can use. The service account can be created via the GCP Web UI or the GCP CLI.
+
+### Service Account via GCP CLI
+The following commands were modified from this [Padok blog post](https://www.padok.fr/en/blog/kubernetes-google-cloud-terraform-cluster).
+
+*  Enable required service APIs
+```
+gcloud services enable compute.googleapis.com
+gcloud services enable servicenetworking.googleapis.com
+gcloud services enable cloudresourcemanager.googleapis.com
+gcloud services enable container.googleapis.com
+```
+* Create a service account (service account name is `terraform-gke` in this instance)
+```
+gcloud iam service-accounts create terraform-gke
+```
+* Grant various roles to the service account
+```
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:terraform-gke@<project_name>.iam.gserviceaccount.com --role roles/container.admin
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:terraform-gke@<project_name>.iam.gserviceaccount.com --role roles/compute.admin
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:terraform-gke@<project_name>.iam.gserviceaccount.com --role roles/iam.serviceAccountUser
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:terraform-gke@<project_name>.iam.gserviceaccount.com --role roles/resourcemanager.projectIamAdmin
+```
+* Download credentials to use the GCP API
+```
+gcloud iam service-accounts keys create terraform-gke-keyfile.json --iam-account=terraform-gke@<project_name>.iam.gserviceaccount.com
+```
+* Save the credentials file in the base project directory under the `.credentials` folder. **Make sure that the `.credentials` folder has been added to `.gitignore`.**
+
+# 3. Set up cloud storage for Terraform state
+The commands in this section were also modified from the same [Padok blog post](https://www.padok.fr/en/blog/kubernetes-google-cloud-terraform-cluster). This step can also be done using the GCP Web UI, or via the GCP CLI.
+
+### Setting up Terraform state storage via the GCP CLI
+* Create the bucket to use for storage. Note that the bucket name must be unique across all of GCP. 
+```
+gsutil mb -p <project_name> -c regional -l <location> gs://terraform-state-tmprovider/
+```
+* Activate object versioning on the bucket
+```
+gsutil versioning set on gs://terraform-state-tmprovider/
+```
+* Grant read/write permission on the bucket for the service account
+```
+gsutil iam ch serviceAccount:<service_account_name>@<project_name>.iam.gserviceaccount.com:legacyBucketWriter gs://terraform-state-tmprovider/
+```
+* Create a `terraform.ft` file in the `.credentials/` directory
+```
+terraform {
+  backend "gcs" {
+    credentials = "./terraform-gke-keyfile.json"
+    bucket      = "terraform-state-tmprovider"
+    prefix      = "terraform/state"
+  }
+}
+```
+
+
