@@ -1,7 +1,9 @@
-# 0. Local requirements
+# 0. Local requirements* 
 *  Install terraform: `brew install terraform`
 *  Install the GCP CLI: 
 *  Install Kubernetes CLI:
+
+***Note, local installation of utilities assumes Mac OS.**
 
 # 1. Create a GCP project
 
