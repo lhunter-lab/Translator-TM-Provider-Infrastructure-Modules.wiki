@@ -6,6 +6,7 @@
 ***Note, local installation of utilities assumes Mac OS.**
 
 # 1. Create a GCP project
+This is a manual process using the GCP Web UI. Note the project name after you have created it.
 
 # 2. Create a GCP service account for Terraform
 As Terraform will be provisioning infrastructure in the cloud for us, we need a service account with appropriate permissions that it can use. The service account can be created via the GCP Web UI or the GCP CLI.
