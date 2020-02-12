@@ -44,7 +44,7 @@ The commands in this section were also modified from the same [Padok blog post](
 ### Setting up Terraform state storage via the GCP CLI
 * Create the bucket to use for storage. Note that the bucket name must be unique across all of GCP. 
 ```
-gsutil mb -p <project_name> -c regional -l <location> gs://terraform-state-tmprovider/
+gsutil mb -p <project_name> -c standard -l <location> gs://bucket-name/
 ```
 * Activate object versioning on the bucket
 ```
@@ -52,14 +52,14 @@ gsutil versioning set on gs://terraform-state-tmprovider/
 ```
 * Grant read/write permission on the bucket for the service account
 ```
-gsutil iam ch serviceAccount:<service_account_name>@<project_name>.iam.gserviceaccount.com:legacyBucketWriter gs://terraform-state-tmprovider/
+gsutil iam ch serviceAccount:<service_account_name>@<project_name>.iam.gserviceaccount.com:legacyBucketWriter gs://bucket-name/
 ```
 * Create a `terraform.ft` file in the `.credentials/` directory
 ```
 terraform {
   backend "gcs" {
     credentials = "./terraform-gke-keyfile.json"
-    bucket      = "terraform-state-tmprovider"
+    bucket      = "bucket-name"
     prefix      = "terraform/state"
   }
 }
