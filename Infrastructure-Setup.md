@@ -1,5 +1,6 @@
 # 0. Local requirements* 
 *  Install terraform: `brew install terraform`
+*  Install terragrunt: `brew install terragrunt`
 *  Install the GCP CLI: 
 *  Install Kubernetes CLI:
 
