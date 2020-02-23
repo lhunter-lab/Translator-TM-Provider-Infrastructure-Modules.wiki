@@ -34,6 +34,7 @@ gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:te
 gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:terraform-gke@<project_name>.iam.gserviceaccount.com --role roles/iam.serviceAccountUser
 gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:terraform-gke@<project_name>.iam.gserviceaccount.com --role roles/resourcemanager.projectIamAdmin
 gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:terraform-gke@<project_name>.iam.gserviceaccount.com --role roles/iam.serviceAccountCreator
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:terraform-gke@<project_name>.iam.gserviceaccount.com --role roles/iam.serviceAccountDeleter
 ```
 * Download credentials to use the GCP API
 ```
