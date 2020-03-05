@@ -69,4 +69,10 @@ terraform {
 }
 ```
 
+# 4. Request appropriate quota increases for GPU usage (if necessary)
+To increase quotas, see [Google's instructions](https://cloud.google.com/compute/quotas) for increasing GPU quotas and/or this [StackOverflow question](https://stackoverflow.com/questions/53415180/gcp-error-quota-gpus-all-regions-exceeded-limit-0-0-globally) on why you will still get a GPUS_ALL_REGIONS quota exceeded error if you only increase the quota for the K80s.
+
+You must request a quota increase for both of the following to at least 12:
+* nvidia-tesla-k80 in your zone/region
+* GPUs (all regions)
 
