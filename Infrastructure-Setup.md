@@ -22,6 +22,7 @@ gcloud services enable compute.googleapis.com
 gcloud services enable servicenetworking.googleapis.com
 gcloud services enable cloudresourcemanager.googleapis.com
 gcloud services enable container.googleapis.com
+gcloud services enable sqladmin.googleapis.com
 ```
 * Create a service account (service account name is `terraform-gke` in this instance)
 ```
@@ -35,6 +36,7 @@ gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:te
 gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:terraform-gke@<project_name>.iam.gserviceaccount.com --role roles/resourcemanager.projectIamAdmin
 gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:terraform-gke@<project_name>.iam.gserviceaccount.com --role roles/iam.serviceAccountCreator
 gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:terraform-gke@<project_name>.iam.gserviceaccount.com --role roles/iam.serviceAccountDeleter
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:terraform-gke@<project_name>.iam.gserviceaccount.com --role roles/cloudsql.admin
 ```
 * Download credentials to use the GCP API
 ```
@@ -78,4 +80,6 @@ You must request a quota increase for both of the following to at least 12:
 
 # 5. Install the BanzaiCloud terraform-provider-k8s plugin
 Follow the instructions available [here](https://github.com/banzaicloud/terraform-provider-k8s).
+
+
 
