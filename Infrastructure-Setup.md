@@ -78,8 +78,9 @@ You must request a quota increase for both of the following to at least 12:
 * nvidia-tesla-k80 in your zone/region
 * GPUs (all regions)
 
-# 5. Install the BanzaiCloud terraform-provider-k8s plugin
-Follow the instructions available [here](https://github.com/banzaicloud/terraform-provider-k8s).
+# 5. Install Terraform plugins
+* [BanzaiCloud terraform-provider-k8s plugin](https://github.com/banzaicloud/terraform-provider-k8s)
+* [Terraform provider SQL plugin](https://github.com/odedniv/terraform-provider-sql)
 
 
 
