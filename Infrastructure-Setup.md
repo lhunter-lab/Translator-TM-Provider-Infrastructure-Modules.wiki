@@ -2,8 +2,8 @@
 *  Install terraform: `brew install terraform`
 *  Install terragrunt: `brew install terragrunt`
 *  Install helm: `brew install helm`
-*  Install the GCP CLI: 
-*  Install Kubernetes CLI:
+*  [Install the GCP CLI](https://cloud.google.com/sdk/docs) 
+*  Install Kubernetes CLI: brew install kubectl 
 
 ***Note, local installation of utilities assumes Mac OS.**
 
