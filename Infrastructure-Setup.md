@@ -79,7 +79,6 @@ You must request a quota increase for both of the following to at least 12:
 * GPUs (all regions)
 
 # 5. Install Terraform plugins
-* [BanzaiCloud terraform-provider-k8s plugin](https://github.com/banzaicloud/terraform-provider-k8s)
 * [Terraform provider SQL plugin](https://github.com/odedniv/terraform-provider-sql)
 
 
