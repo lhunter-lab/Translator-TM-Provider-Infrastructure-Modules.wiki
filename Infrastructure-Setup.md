@@ -82,4 +82,15 @@ You must request a quota increase for both of the following to at least 12:
 * [Terraform provider SQL plugin](https://github.com/odedniv/terraform-provider-sql)
 
 
+# 6. Create a service account for Cloud Datastore
+* Create a service account (service account name is `terraform-gke` in this instance)
+```
+gcloud iam service-accounts create datastore-svc
+```
+* Grant various roles to the service account
+```
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:datastore-svc@<project_name>.iam.gserviceaccount.com --role roles/datastore.user
+```
+
+
 
