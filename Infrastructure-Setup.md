@@ -77,6 +77,8 @@ To increase quotas, see [Google's instructions](https://cloud.google.com/compute
 * nvidia-tesla-k80 in your zone/region -- (12)
 * GPUs (all regions) -- (12)
 * Static IP addresses -- (20)
+* In-use IP addresses (global -- (20)
+* In-use IP addresses in your region -- (20)
 * CPUs (all regions) -- (125)
 * CPUs for project region -- (125)
 
