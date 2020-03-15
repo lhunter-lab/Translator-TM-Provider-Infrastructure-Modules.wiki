@@ -94,6 +94,9 @@ gcloud iam service-accounts create datastore-user
 * Grant various roles to the service account
 ```
 gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:datastore-user@<project_name>.iam.gserviceaccount.com --role roles/datastore.user
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:datastore-user@<project_name>.iam.gserviceaccount.com --role roles/storage.objectCreator
+
+
 ```
 * Download credentials for the datastore-user service account
 ```
