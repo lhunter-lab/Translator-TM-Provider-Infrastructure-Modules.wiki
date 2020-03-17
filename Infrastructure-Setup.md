@@ -95,12 +95,25 @@ gcloud iam service-accounts create datastore-user
 ```
 gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:datastore-user@<project_name>.iam.gserviceaccount.com --role roles/datastore.user
 gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:datastore-user@<project_name>.iam.gserviceaccount.com --role roles/storage.objectAdmin
-
-
 ```
 * Download credentials for the datastore-user service account
 ```
 gcloud iam service-accounts keys create datastore-user-keyfile.json --iam-account=datastore-user@<project_name>.iam.gserviceaccount.com
 ```
+
+
+# 7. Create a service account for BigQuery
+* Create a service account (service account name is `bigquery` in this instance)
+```
+gcloud iam service-accounts create bigquery
+```
+* Grant various roles to the service account
+```
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:bigquery@<project_name>.iam.gserviceaccount.com --role roles/bigquery.user
+```
+* Download credentials for the datastore-user service account
+```
+gcloud iam service-accounts keys create bigquery-keyfile.json --iam-account=bigquery@<project_name>.iam.gserviceaccount.com
+
 
 
