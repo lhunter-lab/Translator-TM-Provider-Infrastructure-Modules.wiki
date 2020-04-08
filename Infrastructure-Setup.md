@@ -81,6 +81,7 @@ To increase quotas, see [Google's instructions](https://cloud.google.com/compute
 * In-use IP addresses in your region -- (20)
 * CPUs (all regions) -- (125)
 * CPUs for project region -- (125)
+* Persistent Disk Standard (GB) in your region -- 40,000 GB (40 TB)
 
 # 5. Install Terraform plugins
 * [Terraform provider SQL plugin](https://github.com/odedniv/terraform-provider-sql)
