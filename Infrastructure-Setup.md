@@ -87,19 +87,22 @@ To increase quotas, see [Google's instructions](https://cloud.google.com/compute
 * [Terraform provider SQL plugin](https://github.com/odedniv/terraform-provider-sql)
 
 
-# 6. Create a service account for Cloud Datastore
-* Create a service account (service account name is `terraform-gke` in this instance)
+# 6. Create a service account for Cloud Dataflow
+* Create a service account (service account name is `dataflow-user` in this instance)
 ```
-gcloud iam service-accounts create datastore-user
+gcloud iam service-accounts create dataflow-user
 ```
 * Grant various roles to the service account
 ```
-gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:datastore-user@<project_name>.iam.gserviceaccount.com --role roles/datastore.user
-gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:datastore-user@<project_name>.iam.gserviceaccount.com --role roles/storage.objectAdmin
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:dataflow-user@<project_name>.iam.gserviceaccount.com --role roles/datastore.user
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:dataflow-user@<project_name>.iam.gserviceaccount.com --role roles/dataflow.admin
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:dataflow-user@<project_name>.iam.gserviceaccount.com --role roles/storage.objectAdmin
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:dataflow-user@<project_name>.iam.gserviceaccount.com --role roles/storage.objectCreator
+
 ```
-* Download credentials for the datastore-user service account
+* Download credentials for the dataflow-user service account
 ```
-gcloud iam service-accounts keys create datastore-user-keyfile.json --iam-account=datastore-user@<project_name>.iam.gserviceaccount.com
+gcloud iam service-accounts keys create dataflow-user-keyfile.json --iam-account=dataflow-user@<project_name>.iam.gserviceaccount.com
 ```
 
 
