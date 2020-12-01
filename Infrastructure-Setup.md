@@ -98,6 +98,7 @@ gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:da
 gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:dataflow-user@<project_name>.iam.gserviceaccount.com --role roles/dataflow.admin
 gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:dataflow-user@<project_name>.iam.gserviceaccount.com --role roles/storage.objectAdmin
 gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:dataflow-user@<project_name>.iam.gserviceaccount.com --role roles/storage.objectCreator
+gcloud projects add-iam-policy-binding <project_name> --member serviceAccount:dataflow-user@<project_name>.iam.gserviceaccount.com --role roles/iam.serviceAccountUser
 
 ```
 * Download credentials for the dataflow-user service account
